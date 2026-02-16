@@ -1,15 +1,18 @@
-const axios = require('axios');
-const cheerio = require('cheerio');
+const axios = require("axios");
+const cheerio = require("cheerio");
 
-const API_KEY_BADAN_PANGAN = 'zHWbt7U2qvPoUDkiUgvnOqYrtj3zClR7unnH2G4apE7HcMV4QyNC6BSD0yV3uvSHqS91TxwE8aMDTiCznmGceEX3zQmO1Xwq7TJblotIt2CpwvK6YjRKDJwcgMJwav9p4RshM3nfuFyurSQQv9BhueMJ0HJ778oD';
+const API_KEY_BADAN_PANGAN =
+  "zHWbt7U2qvPoUDkiUgvnOqYrtj3zClR7unnH2G4apE7HcMV4QyNC6BSD0yV3uvSHqS91TxwE8aMDTiCznmGceEX3zQmO1Xwq7TJblotIt2CpwvK6YjRKDJwcgMJwav9p4RshM3nfuFyurSQQv9BhueMJ0HJ778oD";
 
 async function getHargaEmas() {
   try {
-    const response = await axios.get('https://harga-emas.org/1-gram', {
+    const response = await axios.get("https://harga-emas.org/1-gram", {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-        'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7',
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        Accept:
+          "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+        "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
       },
       timeout: 15000,
     });
@@ -22,7 +25,7 @@ async function getHargaEmas() {
       const text = $(el).text();
       const match = text.match(/Rp\s*([\d,.]+)/);
       if (match && !hargaEmas) {
-        const priceStr = match[1].replace(/\./g, '').replace(/,/g, '');
+        const priceStr = match[1].replace(/\./g, "").replace(/,/g, "");
         const price = parseFloat(priceStr);
         if (price > 500000) {
           hargaEmas = price;
@@ -39,9 +42,9 @@ async function getHargaEmas() {
           perKg: null,
           perTon: null,
         },
-        sumber: 'fallback',
+        sumber: "fallback",
         terakhirUpdate: new Date().toISOString(),
-        error: 'Tidak dapat mengambil data dari harga-emas.org'
+        error: "Tidak dapat mengambil data dari harga-emas.org",
       };
     }
 
@@ -53,7 +56,7 @@ async function getHargaEmas() {
         perKg: Math.round(hargaEmas * 1000),
         perTon: Math.round(hargaEmas * 1000000),
       },
-      sumber: 'harga-emas.org',
+      sumber: "harga-emas.org",
       terakhirUpdate: new Date().toISOString(),
     };
   } catch (error) {
@@ -65,20 +68,22 @@ async function getHargaEmas() {
         perKg: null,
         perTon: null,
       },
-      sumber: 'fallback',
+      sumber: "fallback",
       terakhirUpdate: new Date().toISOString(),
-      error: error.message
+      error: error.message,
     };
   }
 }
 
 async function getHargaPerak() {
   try {
-    const response = await axios.get('https://harga-emas.org/perak', {
+    const response = await axios.get("https://harga-emas.org/perak", {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-        'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7',
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        Accept:
+          "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+        "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
       },
       timeout: 15000,
     });
@@ -91,7 +96,7 @@ async function getHargaPerak() {
       const text = $(el).text();
       const match = text.match(/Rp\s*([\d,.]+)/);
       if (match && !hargaPerak) {
-        const priceStr = match[1].replace(/\./g, '').replace(/,/g, '');
+        const priceStr = match[1].replace(/\./g, "").replace(/,/g, "");
         const price = parseFloat(priceStr);
         if (price > 1000) {
           hargaPerak = price;
@@ -108,9 +113,9 @@ async function getHargaPerak() {
           perKg: null,
           perTon: null,
         },
-        sumber: 'fallback',
+        sumber: "fallback",
         terakhirUpdate: new Date().toISOString(),
-        error: 'Tidak dapat mengambil data dari harga-emas.org'
+        error: "Tidak dapat mengambil data dari harga-emas.org",
       };
     }
 
@@ -122,7 +127,7 @@ async function getHargaPerak() {
         perKg: Math.round(hargaPerak * 1000),
         perTon: Math.round(hargaPerak * 1000000),
       },
-      sumber: 'harga-emas.org',
+      sumber: "harga-emas.org",
       terakhirUpdate: new Date().toISOString(),
     };
   } catch (error) {
@@ -134,9 +139,9 @@ async function getHargaPerak() {
         perKg: null,
         perTon: null,
       },
-      sumber: 'fallback',
+      sumber: "fallback",
       terakhirUpdate: new Date().toISOString(),
-      error: error.message
+      error: error.message,
     };
   }
 }
@@ -144,45 +149,47 @@ async function getHargaPerak() {
 async function getHargaBeras() {
   try {
     const response = await axios.get(
-      'https://api-panelhargav2.badanpangan.go.id/api/front/harga-pangan-informasi',
+      "https://api-panelhargav2.badanpangan.go.id/api/front/harga-pangan-informasi",
       {
         params: {
-          province_id: '',
-          city_id: '',
+          province_id: "",
+          city_id: "",
           level_harga_id: 3,
         },
         headers: {
-          'Accept': 'application/json',
-          'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7,ms;q=0.6',
-          'Origin': 'https://panelharga.badanpangan.go.id',
-          'Referer': 'https://panelharga.badanpangan.go.id/',
-          'Sec-Fetch-Dest': 'empty',
-          'Sec-Fetch-Mode': 'cors',
-          'Sec-Fetch-Site': 'same-site',
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36',
-          'sec-ch-ua': '"Not(A:Brand";v="8", "Chromium";v="144", "Google Chrome";v="144"',
-          'sec-ch-ua-mobile': '?0',
-          'sec-ch-ua-platform': '"Windows"',
-          'x-api-key': API_KEY_BADAN_PANGAN,
+          Accept: "application/json",
+          "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7,ms;q=0.6",
+          Origin: "https://panelharga.badanpangan.go.id",
+          Referer: "https://panelharga.badanpangan.go.id/",
+          "Sec-Fetch-Dest": "empty",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Site": "same-site",
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+          "sec-ch-ua":
+            '"Not(A:Brand";v="8", "Chromium";v="144", "Google Chrome";v="144"',
+          "sec-ch-ua-mobile": "?0",
+          "sec-ch-ua-platform": '"Windows"',
+          "x-api-key": API_KEY_BADAN_PANGAN,
         },
         timeout: 15000,
-      }
+      },
     );
 
-    if (!response.data || response.data.status !== 'success') {
+    if (!response.data || response.data.status !== "success") {
       return {
         daftarBeras: [],
-        sumber: 'fallback',
+        sumber: "fallback",
         terakhirUpdate: new Date().toISOString(),
-        error: 'API tidak mengembalikan data'
+        error: "API tidak mengembalikan data",
       };
     }
 
     const semuaData = response.data.data;
     const berasIds = [27, 28, 109, 165, 166];
     const daftarBeras = semuaData
-      .filter(item => berasIds.includes(item.id))
-      .map(item => ({
+      .filter((item) => berasIds.includes(item.id))
+      .map((item) => ({
         id: item.id,
         name: item.name,
         today: item.today,
@@ -195,7 +202,7 @@ async function getHargaBeras() {
         satuan: item.satuan,
       }));
 
-    const berasUtama = daftarBeras.find(b => b.id === 27) || daftarBeras[0];
+    const berasUtama = daftarBeras.find((b) => b.id === 28) || daftarBeras[0];
     const hargaBeras = berasUtama ? berasUtama.today : null;
 
     return {
@@ -207,7 +214,7 @@ async function getHargaBeras() {
         perTon: hargaBeras ? hargaBeras * 1000 : null,
         perKuintal: hargaBeras ? hargaBeras * 100 : null,
       },
-      sumber: 'api-panelhargav2.badanpangan.go.id',
+      sumber: "api-panelhargav2.badanpangan.go.id",
       terakhirUpdate: new Date().toISOString(),
     };
   } catch (error) {
@@ -220,9 +227,9 @@ async function getHargaBeras() {
         perTon: null,
         perKuintal: null,
       },
-      sumber: 'fallback',
+      sumber: "fallback",
       terakhirUpdate: new Date().toISOString(),
-      error: error.message
+      error: error.message,
     };
   }
 }
